@@ -47,6 +47,18 @@ To pick up updates later: `/plugin marketplace update product-builder-kit`, no r
 | `eng-handoff-writer` | Linear-ready tickets with acceptance criteria, edge cases, and an analytics-events section in every ticket |
 | `launch-recap-writer` | Compares PRD targets vs Amplitude actuals honestly, ends with a keep / iterate / kill call |
 
+## Agent team: feature prototype (`feature-prototype`)
+
+On top of the 10 skills, the plugin ships one agent team, used in the autonomous agents course.
+
+| Piece | Kind | What it does |
+|---|---|---|
+| `feature-prototype` | skill (the manager) | Takes a feature request or a GitHub issue link, runs the builder then the tester, in rounds, up to 3, and records the run in Notion |
+| `prototype-builder` | subagent (`product/agents/`) | Builds the smallest change that makes the request work in the app running locally |
+| `persona-tester` | subagent (`product/agents/`) | Tries the prototype in a browser as the persona, answers YES or NO, with a video |
+
+The manager calls the subagents as `pm-skills:prototype-builder` and `pm-skills:persona-tester`. The two subagents are written for the Excalidraw demo project (start command, port 3001, the Clara Weiss persona in Notion): adapt those lines before using them on your own codebase. The browser setup (Playwright config, video recording) stays in the codebase repo, not in the plugin.
+
 ## Opinionated tool choices (by design)
 
 Granola for transcripts, Amplitude for analytics, Whimsical for flows, Lovable for prototypes. Every tool-dependent skill detects whether the integration is connected and degrades gracefully to a manual path (paste the transcript, paste the numbers, Mermaid instead of Whimsical) when it is not. Nothing fails silently, and no skill ever invents data.
@@ -62,8 +74,9 @@ Skills write their documents to a `product/` folder at the root of whatever proj
 product/                           the pm-skills plugin
   .claude-plugin/plugin.json
   discovery/skills/                phase 1 (6 skills)
-  design-validation/skills/        phase 2 (2 skills)
+  design-validation/skills/        phase 2 (2 skills) + feature-prototype (agent team manager)
   delivery/skills/                 phase 3 (2 skills)
+  agents/                          subagents: prototype-builder, persona-tester
 ```
 
 ## Contributing / adapting
