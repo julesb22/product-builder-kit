@@ -21,6 +21,7 @@ If it's ambiguous which mode fits, ask; don't guess.
 - A list of opportunities: pasted, from a file, or auto-read from `product/insights/` (check that folder first and offer to include what is there).
 - **A single bubbled-up request** — a GitHub issue, support ticket, sales-call ask, or forum thread. One item is a valid input: score it, then slot it into the existing ranked list (read `product/priorities-*.md` if one exists) rather than ranking it in isolation. A request nobody has placed against the rest of the roadmap is not yet prioritized.
 - Optional: team capacity context (people, weeks, constraints).
+- **The product's codebase, if available**, to size Effort. See "Sizing Effort" below.
 
 If `product/insights/` exists, read `INSIGHTS.md` and any funnel analyses so evidence-backed opportunities can be identified. If it does not exist, say so; scores will lean on the PM's judgment and confidence will reflect that.
 
@@ -46,11 +47,29 @@ Score each opportunity on RICE:
    - Backed by a **public request with strong, quantified demand** (e.g. a long-standing GitHub issue with hundreds of reactions, heavy comment traffic, and duplicates): medium-to-high — cite the counts, and note it measures askers, not the affected population.
    - Backed by one anecdote, a single ticket, or competitor behavior: medium.
    - Gut feel: low, and label it "gut feel" in writing.
-4. **Effort**: person-weeks, roughest credible estimate. Write the assumption.
+4. **Effort**: person-weeks, sized from the codebase when one is available (see "Sizing Effort" below). Write the assumption, and tag it with its basis: `code-read` or `high-level`.
+
+### Sizing Effort
+
+Before scoring Effort, check whether the product's codebase is reachable: the current working directory is the product repo, or the user gave a local path or a repo URL you can clone or read (for GitHub, `gh repo clone <owner/repo> -- --depth 1` into a temp folder). An issue from a GitHub repo points at that repo: use it.
+
+**Codebase available → code-read estimate.**
+
+1. Define the smallest version that solves the user's problem. Size that, not the full wish.
+2. Search for and read the code it would touch, with targeted searches on the names you need (screens, components, API routes, data model, migrations, permissions). Don't sweep the whole repo.
+3. Size from what exists: what can be reused as is, what must change, what is new. Raise the estimate for risky areas: auth, payments, data writes, schema changes and migrations, shared components used in many places.
+4. Write the assumption with the evidence: "Effort 2 pw (code-read): reuses the existing export modal (`src/export/ExportModal.tsx`), needs one new API route and a schema field (`db/schema.ts`)."
+
+**No codebase → high-level estimate.**
+
+Estimate from what is known about the product and comparable features. Say there was no codebase to read, and tag it: "Effort 3 pw (high-level, no codebase): comparable to adding a new export format in a typical web app." A high-level Effort is rougher, so it lowers that item's Confidence by one notch, and the output says so.
+
+Never present a high-level estimate as if it came from reading the code.
 
 Rules:
 
 - **Every single score gets a one-line written assumption.** No naked numbers.
+- **Say how Effort was sized.** Every Effort is tagged `code-read` (with the files or areas it rests on) or `high-level` (no codebase).
 - **Never fabricate evidence.** If there are no interviews or data behind an opportunity, its confidence is low and the table says why.
 - **RICE is a conversation starter, not objective truth.** Say this explicitly in the output. The ranking is a structured way to argue, not a verdict.
 
@@ -58,7 +77,7 @@ Rules:
 
 ### Assess mode (one opportunity, or two compared)
 
-1. **RICE line(s)** with the assumption under each score — one item, or one row per item when comparing two.
+1. **RICE line(s)** with the assumption under each score — one item, or one row per item when comparing two. The Effort line states its basis (`code-read` or `high-level`).
 2. **The verdict**: a plain go / not-yet / drop read. When two are compared, name the stronger bet and the honest reason (often it's Effort or Confidence, not Reach).
 3. **What would raise confidence**: the one piece of evidence (interviews, funnel data, duplicate-issue tally) that would move the score — since a single public request measures who asked, not who is affected.
 4. **One-line problem statement** ready for `prd-writer` (problem, who has it, evidence), if the verdict is go.
@@ -67,7 +86,7 @@ No ranked table, no not-doing section for a single item — that's rank mode.
 
 ### Rank mode (a list)
 
-1. **Ranked table**: opportunity, R, I, C, E, RICE score, and the assumption lines under each row.
+1. **Ranked table**: opportunity, R, I, C, E, Effort basis (`code-read` / `high-level`), RICE score, and the assumption lines under each row.
 2. **"What we are NOT doing and why"**: mandatory section. List the opportunities that fell below the line and one honest sentence each on why. A priority list without a not-doing list is a wish list.
 3. **The top opportunity as a one-line problem statement**, phrased and ready to hand to `prd-writer` (problem, who has it, evidence).
 
