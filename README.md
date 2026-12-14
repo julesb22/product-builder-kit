@@ -29,7 +29,7 @@ To pick up updates later: `/plugin marketplace update product-builder-kit`, no r
 | `user-interview-synthesizer` | Turns interview transcripts (Granola or pasted) into ranked pains with verbatim quotes, compounding across interviews in `product/insights/` |
 | `funnel-analyst` | Pulls live Amplitude data, finds the biggest drop-off, gives hypotheses and exactly one recommended action |
 | `competitor-teardown` | Visits competitor sites, builds a positioning map, feature-gap table, pricing comparison, and 3 ranked takeaways |
-| `opportunity-prioritizer` | RICE scoring with a written assumption per score, plus a mandatory "what we are NOT doing" section |
+| `opportunity-prioritizer` | RICE scoring with a written assumption per score, Effort sized from the codebase when available (high-level otherwise), plus a mandatory "what we are NOT doing" section |
 | `prd-writer` | One-page SCR PRD (Situation, Complication, Resolution). Interviews you first, refuses to write on thin evidence |
 | `user-flow-mapper` | Whimsical flows (Mermaid fallback), happy path plus the error states PMs forget, flags PRD gaps |
 
