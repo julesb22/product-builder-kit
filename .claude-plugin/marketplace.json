@@ -7,9 +7,12 @@
   },
   "plugins": [
     {
-      "name": "pm-skills",
+      "name": "product-builder-kit",
       "source": "./product",
       "description": "10 battle-tested PM skills: discovery, definition, design and validation, delivery and post-launch. Install once, get the whole system."
     }
-  ]
+  ],
+  "renames": {
+    "pm-skills": "product-builder-kit"
+  }
 }

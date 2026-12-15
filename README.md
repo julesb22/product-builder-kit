@@ -13,7 +13,7 @@ Built from a month of iteration on real APM work. You could build these yourself
 /plugin marketplace add julesb22/product-builder-kit
 
 # 2. Install the plugin
-/plugin install pm-skills@product-builder-kit
+/plugin install product-builder-kit@product-builder-kit
 ```
 
 Then run `/reload-plugins` (or restart Claude Code) and the 10 skills are available in any project.
@@ -57,7 +57,7 @@ On top of the 10 skills, the plugin ships one agent team, used in the autonomous
 | `prototype-builder` | subagent (`product/agents/`) | Builds the smallest change that makes the request work in the app running locally |
 | `persona-tester` | subagent (`product/agents/`) | Tries the prototype in a browser as the persona, answers YES or NO, with a video |
 
-The manager calls the subagents as `pm-skills:prototype-builder` and `pm-skills:persona-tester`. The two subagents are written for the Excalidraw demo project (start command, port 3001, the Clara Weiss persona in Notion): adapt those lines before using them on your own codebase. The browser setup (Playwright config, video recording) stays in the codebase repo, not in the plugin.
+The manager calls the subagents as `product-builder-kit:prototype-builder` and `product-builder-kit:persona-tester`. The two subagents are written for the Excalidraw demo project (start command, port 3001, the Clara Weiss persona in Notion): adapt those lines before using them on your own codebase. The browser setup (Playwright config, video recording) stays in the codebase repo, not in the plugin.
 
 ## Opinionated tool choices (by design)
 
@@ -71,7 +71,7 @@ Skills write their documents to a `product/` folder at the root of whatever proj
 
 ```
 .claude-plugin/marketplace.json    the catalog
-product/                           the pm-skills plugin
+product/                           the product-builder-kit plugin
   .claude-plugin/plugin.json
   discovery/skills/                phase 1 (6 skills)
   design-validation/skills/        phase 2 (2 skills) + feature-prototype (agent team manager)
